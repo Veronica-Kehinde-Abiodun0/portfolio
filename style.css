@@ -1,0 +1,384 @@
+/* Veronica Kehinde Abiodun | GIS portfolio
+   Chart-paper background with faint contour lines, one flare-amber accent.
+   Maps sit on white "plates" so their own white backgrounds look intentional. */
+
+:root {
+  --paper: #e9f0ee;
+  --paper-deep: #dbe7e4;
+  --plate: #ffffff;
+  --ink: #12303a;
+  --ink-soft: #3d5a63;
+  --contour: #b4cbc8;
+  --delta: #24604a;
+  --flare: #b8480f;
+  --rule: #b7cdca;
+
+  --serif: "Spectral", Georgia, "Times New Roman", serif;
+  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f242c;
+    --paper-deep: #153039;
+    --ink: #e4efec;
+    --ink-soft: #a9c3c0;
+    --contour: #1f4450;
+    --delta: #6fc29a;
+    --flare: #f0a05a;
+    --rule: #25454e;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    repeating-radial-gradient(circle at 90% 4%, transparent 0 34px, var(--contour) 34px 35px),
+    repeating-radial-gradient(circle at 4% 60%, transparent 0 46px, var(--contour) 46px 47px);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-header nav { display: flex; gap: 1.25rem; }
+
+.site-header nav a {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-header nav a:hover { color: var(--flare); }
+
+/* ---------- Hero ---------- */
+.hero { padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(2rem, 5vw, 4rem); }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 62rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3.5rem; }
+}
+
+.role {
+  margin: 0 0 1.25rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5.5vw, 3.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.hero h1 em {
+  font-style: normal;
+  border-bottom: 0.12em solid var(--flare);
+}
+
+.lede {
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 3px;
+}
+
+.button:hover { background: var(--flare); color: #fff; }
+
+.text-link { font-weight: 600; }
+
+/* ---------- Map plates ---------- */
+.plate {
+  margin: 0;
+  background: var(--plate);
+  border: 1px solid var(--rule);
+  padding: 0.5rem;
+}
+
+.plate a { display: block; cursor: zoom-in; }
+
+.plate figcaption {
+  padding: 0.5rem 0.25rem 0.1rem;
+  font-size: 0.85rem;
+  color: #3d5a63;
+}
+
+/* ---------- Sections ---------- */
+section { padding: clamp(2rem, 5vw, 3.5rem) 0; }
+
+h2 {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+  line-height: 1.2;
+}
+
+h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.section-intro { max-width: 42rem; margin: 0 0 2.5rem; color: var(--ink-soft); }
+
+/* ---------- Projects ---------- */
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 2.5rem 0;
+  border-top: 2px solid var(--ink);
+}
+
+@media (min-width: 62rem) {
+  .project { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem; }
+  .project.no-figure { grid-template-columns: minmax(0, 1fr); }
+  .project.no-figure .detail { max-width: 42rem; }
+}
+
+.detail h3 { margin-bottom: 0.25rem; }
+
+.question {
+  margin: 0 0 0.9rem;
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.result { margin: 0 0 0.9rem; }
+
+.tags { margin: 0 0 1rem; font-size: 0.875rem; color: var(--ink-soft); }
+
+details {
+  border-top: 1px solid var(--rule);
+  padding-top: 0.75rem;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--delta);
+}
+
+summary:hover { color: var(--flare); }
+
+details ol { margin: 0.75rem 0; padding-left: 1.25rem; }
+
+details li { margin-bottom: 0.35rem; }
+
+.limit {
+  margin: 0.75rem 0 0;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--flare);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- About ---------- */
+.about { background: var(--paper-deep); border-top: 1px solid var(--rule); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+@media (min-width: 62rem) {
+  .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 4rem; }
+}
+
+.about p { max-width: 36rem; }
+
+.facts h3 { margin-top: 0; }
+.facts h3:not(:first-child) { margin-top: 2rem; }
+
+dl { margin: 0; }
+
+.facts dt { font-weight: 600; margin-top: 1rem; }
+.facts dt:first-child { margin-top: 0; }
+.facts dd { margin: 0.1rem 0 0; color: var(--ink-soft); }
+
+.skills { margin-top: 3rem; }
+
+.skill-list { display: grid; gap: 1rem; }
+
+@media (min-width: 48rem) {
+  .skill-list > div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; }
+}
+
+.skill-list dt { font-weight: 600; }
+.skill-list dd { margin: 0; color: var(--ink-soft); }
+
+/* ---------- Footer ---------- */
+footer { padding: 3rem 0 4rem; border-top: 2px solid var(--ink); }
+
+.contact-list { margin: 1rem 0 2rem; padding: 0; list-style: none; font-size: 1.1rem; }
+.contact-list li { margin-bottom: 0.4rem; overflow-wrap: anywhere; }
+
+.fine { max-width: 40rem; font-size: 0.875rem; color: var(--ink-soft); }
+
+/* ---------- Links, focus ---------- */
+a {
+  color: var(--delta);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.08em;
+}
+
+a:hover { color: var(--flare); }
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--flare);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- One page-load moment: hero underline draws in ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 em {
+    border-bottom: 0;
+    background: linear-gradient(var(--flare), var(--flare)) left bottom / 0 0.12em no-repeat;
+    animation: underline 0.9s 0.3s ease-out forwards;
+  }
+  @keyframes underline { to { background-size: 100% 0.12em; } }
+}
+
+@media (max-width: 36rem) {
+  body { font-size: 1rem; }
+  .bar { flex-wrap: wrap; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+}
+
+/* ---------- Added: intro page and projects page title ---------- */
+.site-header nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom: 2px solid var(--flare);
+}
+
+.page-title {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* "At a glance" panel */
+.glance {
+  background: var(--plate);
+  color: #12303a;
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--flare);
+  padding: 1.5rem;
+}
+
+.glance h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  color: #12303a;
+}
+
+.glance dl { display: grid; gap: 0.9rem; }
+.glance dt { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #3d5a63; }
+.glance dd { margin: 0.1rem 0 0; }
+
+/* What I work on */
+.focus-section { border-top: 1px solid var(--rule); }
+
+.focus {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 48rem) {
+  .focus { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+}
+
+.focus p { margin: 0; color: var(--ink-soft); }
+
+/* Map previews */
+.preview {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 48rem) {
+  .preview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.preview .plate figcaption { font-size: 0.95rem; }
+.preview .plate figcaption a { color: #24604a; font-weight: 600; }
+.preview .plate figcaption a:hover { color: #b8480f; }
+
+.more { margin: 1.75rem 0 0; font-weight: 600; }
